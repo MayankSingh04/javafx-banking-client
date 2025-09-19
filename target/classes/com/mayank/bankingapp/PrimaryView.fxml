@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.TextArea?> <!-- Corrected: Capital 'T' and 'A' -->
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox alignment="CENTER" spacing="15.0" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.mayank.bankingapp.PrimaryController">
+    <padding>
+        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+    </padding>
+
+    <Label text="Banking Application Client" textFill="#0073e5">
+        <font>
+            <Font name="System Bold" size="24.0" />
+        </font>
+    </Label>
+
+    <!-- Account Table View -->
+    <HBox VBox.vgrow="ALWAYS">
+        <TableView fx:id="accountTable" HBox.hgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="idColumn" prefWidth="75.0" text="ID" />
+                <TableColumn fx:id="nameColumn" prefWidth="350.0" text="Account Holder Name" />
+                <TableColumn fx:id="balanceColumn" prefWidth="150.0" text="Balance" />
+            </columns>
+        </TableView>
+    </HBox>
+    <Button onAction="#refreshAccounts" text="Refresh Account List" prefWidth="250" style="-fx-background-color: #6c757d; -fx-text-fill: white;"/>
+
+
+    <!-- Create Account Section -->
+    <VBox spacing="5">
+        <Label text="Create New Account" style="-fx-font-weight: bold;" />
+        <HBox alignment="CENTER_LEFT" spacing="10">
+            <TextField fx:id="nameField" promptText="Account Holder Name" HBox.hgrow="ALWAYS" />
+            <TextField fx:id="balanceField" prefWidth="120" promptText="Initial Balance" />
+            <Button onAction="#createAccount" style="-fx-background-color: #28a745; -fx-text-fill: white;" text="Create Account" />
+        </HBox>
+    </VBox>
+
+    <!-- Submit Transaction Section -->
+    <VBox spacing="5">
+        <Label text="Submit a Transaction" style="-fx-font-weight: bold;" />
+        <HBox alignment="CENTER_LEFT" spacing="10">
+            <TextField fx:id="transAccountIdField" prefWidth="100" promptText="Account ID" />
+            <TextField fx:id="transAmountField" prefWidth="120" promptText="Amount" />
+            <ComboBox fx:id="transTypeComboBox" prefWidth="120" promptText="Type" />
+            <ComboBox fx:id="transPriorityComboBox" prefWidth="120" promptText="Priority" />
+            <Button onAction="#submitTransaction" style="-fx-background-color: #ffc107; -fx-text-fill: black;" text="Submit to Queue" />
+        </HBox>
+    </VBox>
+
+    <!-- Process Transaction Section -->
+    <VBox alignment="CENTER" spacing="5">
+        <Label text="Process from Queue" style="-fx-font-weight: bold;" />
+        <Button onAction="#processTransaction" prefWidth="250" style="-fx-background-color: #007bff; -fx-text-fill: white;" text="Process Next Transaction" />
+    </VBox>
+
+    <Label text="Server Response Log:" style="-fx-font-weight: bold;" />
+    <!-- The tag remains lowercase -->
+    <TextArea fx:id="logArea" editable="false" prefHeight="100.0" wrapText="true" />
+
+</VBox>
